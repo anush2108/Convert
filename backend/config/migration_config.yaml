@@ -1,0 +1,28 @@
+# Db_converter/backend/config/migration_config.yaml
+
+# Migration settings
+migration:
+  workorder_threshold: 200000   # TESTING: 200K rows (Production: use 10000000 for 10M rows)
+  extraction_mode: auto
+  batch_size: 10000              # ✅ ENFORCED: 10K minimum for optimal throughput
+
+# DB2 LOAD extraction settings - for preparing data files for future DB2 LOAD
+# NOTE: base_path is now configured via EXTRACTION_BASE_PATH environment variable in .env
+extraction:
+  # base_path is read from EXTRACTION_BASE_PATH env variable (see .env file)
+  # Fallback: /tmp/db2_extracted_data if not set
+  file_format: del                                           # DEL format for DB2 LOAD compatibility
+  create_lob_files: true                                     # Create separate .lob files for LOB columns
+  compression: false                                         # Optional: compress extracted files
+  threads: 9                                                 # Number of parallel extraction threads
+  batch_size: 10000                                           # Rows to fetch per batch (for performance)
+  buffer_size: 8192                                          # File write buffer size in bytes
+  
+# NOTE: DDL storage is handled by CouchDB (see ddl_storage_service.py)
+# No filesystem storage configuration needed for DDL artifacts
+
+# NOTE: db2_load.enabled_tables is now DEPRECATED
+# User selection is now dynamic via UI (top 10 largest tables)
+# This list is kept for backward compatibility only
+db2_load:
+  enabled_tables: []  # Empty - user will select tables dynamically in UI

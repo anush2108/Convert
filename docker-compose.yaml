@@ -1,0 +1,38 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      # API Auth
+      - API_KEY=aKcPyy3Rtvw890yyKnkWVyYi3GWrWm578xBbjz9fuKE
+      - VALID_API_KEYS=aKcPyy3Rtvw890yyKnkWVyYi3GWrWm578xBbjz9fuKE
+      
+      # Database
+      - COUCHDB_URL=http://admin:Welcome2ibm!Welcome2ibm!@9.30.193.10:5984
+      - COUCHDB_USER=admin
+      - COUCHDB_PASSWORD=Welcome2ibm!Welcome2ibm!
+      - COUCHDB_AUDIT_DATABASE=migration_audits
+      - COUCHDB_DATABASE_NAME=migration_transactions
+      - COUCHDB_DDL_DATABASE_NAME=migration_ddl_storage
+      - COUCHDB_CREDENTIALS_DATABASE=migration_credentials
+      - DB_ENCRYPTION_KEY=9f0sarfV9McH5ypJUw9sd1n3hkqTJbCR
+
+      # WatsonX
+      - WATSONX_URL=https://eu-de.ml.cloud.ibm.com
+      - WATSONX_API_KEY=BT4zQT7h2Z5_ZM_dK8MkAj5j-GDw5DMs8vOJrFIr7Opo
+      - WATSONX_PROJECT_ID=a5b4c5c4-32eb-4f3d-ad78-44efc372a746
+      - WATSONX_MODEL_ID=meta-llama/llama-3-3-70b-instruct
+    restart: always
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        - REACT_APP_BACKEND_URL=http://9.30.193.10:8000
+        - REACT_APP_DB_ENCRYPTION_KEY=9f0sarfV9McH5ypJUw9sd1n3hkqTJbCR
+        - REACT_APP_API_KEY=aKcPyy3Rtvw890yyKnkWVyYi3GWrWm578xBbjz9fuKE
+    ports:
+      - "3000:3000"
+    restart: always

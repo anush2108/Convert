@@ -1,0 +1,39 @@
+# Python cache & compiled files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# Sensitive credentials
+saved_credentials.json
+.env
+*.env
+
+# Logs & local DB
+*.log
+*.sqlite3
+*.db
+
+# Build / Distribution
+build/
+dist/
+*.egg-info/
+
+# Test stuff
+htmlcov/
+.coverage
+.tox/
+
+# IDE/OS files
+.DS_Store
+.vscode/
+.idea/
+
+# Git files (optional)
+.git
+.gitignore

@@ -1,0 +1,13 @@
+{
+  "source_creds": {
+    "sourceType": "mssql",
+    "server": "150.240.167.30",
+    "database": "MAX_SAND",
+    "user": "nqcYg8EnN+iaRfPXzVhNAw==",
+    "password": "QezbEMzeEbZvwMln0/AeNQ==",
+    "port": "1433"
+  },
+  "connection_id": "ce34028d-4855-401a-9747-e13dbc941dfa",
+  "tested_at": "2025-12-30T13:03:44.848377",
+  "status": "active"
+}
